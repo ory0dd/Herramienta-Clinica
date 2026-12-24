@@ -211,7 +211,9 @@ async function archivo(req, res) {
 }
 
 const servidor = http.createServer((req, res) => {
-  const ruta = new URL(req.url, 'http://x').pathname;
+  let ruta;
+  // Una dirección mal escrita ("/%", "//") no debe tumbar el servidor
+  try { ruta = new URL(req.url, 'http://x').pathname; decodeURIComponent(ruta); } catch (_) { res.writeHead(400, CABECERAS); return res.end('Dirección no válida'); }
   if (ruta === '/api/ia/estado' && req.method === 'GET') {
     return responder(res, 200, { conectada: iaConectada(), modelo: iaConectada() ? CF_MODELO : null, acceso: modoAcceso(), demo: iaConectada() && IA_DEMO });
   }
