@@ -1420,7 +1420,7 @@ export const CLINICAL_TESTS = {
                     }
           ],
           "perspectivaDual": {
-                    "adolescente": "Si eres el adolescente (Axel), responde en primera persona según lo que tú mismo sientes y vives en casa y con tus compañeros.",
+                    "adolescente": "Si eres el adolescente, responde en primera persona según lo que tú mismo sientes y vives en casa y con tus compañeros.",
                     "madre": "Si eres la madre, responda en tercera persona según lo que observa a diario en la conducta, límites y estados de ánimo de su hijo."
           },
           "consejos": [
@@ -1459,7 +1459,7 @@ export const CLINICAL_TESTS = {
                               "color": "rose"
                     }
           ],
-          "utilidadClinica": "Permite contrastar objetivamente la versión de Axel ('no respetan mis decisiones') con la de su madre ('hay límites firmes'), ubicando dónde están los verdaderos nudos relacionales."
+          "utilidadClinica": "Permite contrastar objetivamente lo que cuenta el adolescente con lo que cuenta su familia, ubicando dónde están los verdaderos nudos relacionales."
 },
         instrucciones: 'Por favor, marca en qué medida cada frase es verdadera en los últimos 6 meses.',
         informantesDisponibles: [
@@ -2038,15 +2038,14 @@ export const recomendarPruebasPosteriores = ({
     const phenomText = (phenomAnswers ? Object.values(phenomAnswers).join(' ') : '').toLowerCase();
     const allText = `${patientName} ${bioText} ${phenomText} ${notes}`.toLowerCase();
 
-    // 3. Determinar si el consultante es adolescente (ej. 14 años, Axel, referencias escolares/madre)
+    // 3. Determinar si el consultante es adolescente (edad, referencias escolares o a su madre)
     const isAdolescent = (patientAge !== null && patientAge !== undefined && Number(patientAge) < 18) ||
                          /\b(1[0-7]|14)\s*(?:a\u00f1os|anios)?\b/.test(allText) ||
                          allText.includes('adolescen') || 
                          allText.includes('secundaria') ||
                          allText.includes('colegio') ||
                          allText.includes('escuela') ||
-                         allText.includes('madre') ||
-                         (patientName && patientName.toLowerCase().includes('axel'));
+                         allText.includes('madre');
 
     // 4. Búsqueda de indicios de riesgo suicida o expresiones de muerte / huida de casa
     const deathRiskMatches = (allText.match(/muert\w*|morir\w*|irme de casa|irse de casa|escapar\w*|desaparecer\w*|hacerme da\u00f1o|no despertar|matar\w*|quitarme la vida|suicid\w*/gi) || []).length;
